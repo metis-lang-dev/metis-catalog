@@ -75,6 +75,9 @@ files).
 | `pair` | `[kitchen_shared]` — partners stepped inside its clock, reloaded with it | both agents |
 | `partner_of` | `kitchen` — never loaded alone, listed by its lead | both agents, the consoles' lists |
 | `notch` | `wildfire.notch.json` — a fitted overlay | the loop console's open |
+| `safety` | `[stage]` — the stages whose rules shield (the road's responder and signals: `[act]`, the planner: `[safety]`) | the lint only (patterns CHECKS.md §3, L7 belief-in-safety): a rule of a safety stage that reads a belief is a finding |
+| `belief` | `[pred]` — the facts the host infers rather than observes; the lint's belief set is this list with the keys of `beliefs:` and `levels:` (a list of its own, never a marker on `shared`: both loaders read a `shared` value as a string) | the lint only (L7) |
+| `commands` | `[name]` — the host's command kinds; an entry matches a rule's name or its prefix at a `_` boundary (`restrict.command`'s reading), the road's `[accel, keep, brake, change, yield, inch, stop_lat, drive_away]` | the lint only (L9 name-not-a-command: an empty-headed rule acted on by name that no entry matches) |
 
 Gone with catalog-entry step 2 (their readers derive them): `name` (the
 directory's), `docs` (`README.md` by convention), `tests`, and
