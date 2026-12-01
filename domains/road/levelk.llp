@@ -31,11 +31,11 @@ stage safety {
 }
 stage progress {
   %% The zone ahead is nobody's by rule, and the driver I read as looking no further than its own way yields to me: I go on.
-  go_game_l0 [dyn] : $busy * $tick__grant(planner, controls) * $by_game(nextzone) * $crosser(nextzone, O) * $believed(O, l0) * $myopic(O, yield) * $below_target * $lead_ok * $accel_ok * go -o ().
+  accel_game_l0 [dyn] : $busy * $tick__grant(planner, controls) * $by_game(nextzone) * $crosser(nextzone, O) * $believed(O, l0) * $myopic(O, yield) * $below_target * $lead_ok * $accel_ok * go -o ().
   %% The zone ahead is nobody's by rule, and the driver I read as expecting me to drive as I would alone yields to me: I go on.
-  go_game_l1 [dyn] : $busy * $tick__grant(planner, controls) * $by_game(nextzone) * $crosser(nextzone, O) * $believed(O, l1) * $ego_myopic(O, E) * $reply(O, E, yield) * $below_target * $lead_ok * $accel_ok * go -o ().
+  accel_game_l1 [dyn] : $busy * $tick__grant(planner, controls) * $by_game(nextzone) * $crosser(nextzone, O) * $believed(O, l1) * $ego_myopic(O, E) * $reply(O, E, yield) * $below_target * $lead_ok * $accel_ok * go -o ().
   %% The zone ahead is nobody's by rule, and the driver I read as expecting me to answer its first move yields to me: I go on.
-  go_game_l2 [dyn] : $busy * $tick__grant(planner, controls) * $by_game(nextzone) * $crosser(nextzone, O) * $believed(O, l2) * $myopic(O, M) * $ego_reply(O, M, E) * $reply(O, E, yield) * $below_target * $lead_ok * $accel_ok * go -o ().
+  accel_game_l2 [dyn] : $busy * $tick__grant(planner, controls) * $by_game(nextzone) * $crosser(nextzone, O) * $believed(O, l2) * $myopic(O, M) * $ego_reply(O, M, E) * $reply(O, E, yield) * $below_target * $lead_ok * $accel_ok * go -o ().
   %% The zone ahead is nobody's by rule, and the driver I read as looking no further than its own way holds: I keep my speed and watch.
   keep_game_l0 [dyn] : $busy * $tick__grant(planner, controls) * $by_game(nextzone) * $crosser(nextzone, O) * $believed(O, l0) * $myopic(O, hold) * $keep_ok * go -o ().
   %% The zone ahead is nobody's by rule, and the driver I read as expecting me to drive as I would alone holds: I keep my speed and watch.
@@ -52,6 +52,6 @@ stage progress {
 % the spec 16 manifest form (beliefs: over a weight port, levels: from it) is the second form's declaration and lands with it.
 % Gating (spec/18): planner_domain.llp's yield_zone and keep_cross read $by_rule(nextzone) since this unit exists, so a zone is read by the rule OR
 % by the game, never both; where the belief is spread (no level above mid) the host states by_rule and today's law holds. A second
-% form draws the decision from the belief instead of its argmax: the go_game rules carry weight ports reading level_belief (spec 16
+% form draws the decision from the belief instead of its argmax: the accel_game rules carry weight ports reading level_belief (spec 16
 % §2, spec 19 §7.3) and the sampler draws proceed / yield in proportion, the expected-reward choice in the mass-action semantics;
 % one manifest change when the first form has run.

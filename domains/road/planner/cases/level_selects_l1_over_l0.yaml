@@ -4,4 +4,4 @@ boundaries:
     expect: {out: [tick__active(planner), tick__want(planner, controls)], status: running, fired: [drive]}
   - grant: [controls]
     deliver: [tick__grant(planner, controls)]
-    expect: {status: running, fired: [decide, go_game_l1, back]}
+    expect: {status: running, fired: [decide, accel_game_l1, back]}
