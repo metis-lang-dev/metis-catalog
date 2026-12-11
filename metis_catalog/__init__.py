@@ -12,7 +12,7 @@ from metis.catalog.manifests import *  # noqa: F401,F403
 from metis.catalog.manifests import (KEYS, INTENT_KEYS, SKIP, Domain, ManifestError, check_manifest,  # noqa: F401
                                      data_dir, domains, get, index, readme_head, root, walk)
 
-__version__ = "0.1.1"
+__version__ = "0.3.0"
 
 warnings.warn("metis_catalog is metis.catalog.manifests now (metispy >= 0.1.2); metis_catalog re-exports it "
               "until r0.2", DeprecationWarning, stacklevel=2)
