@@ -182,7 +182,7 @@ generated files sit at the fixed names above (`intent/<name>.gbnf`,
 |---|---|---|
 | `persona` | text | the prompt's head |
 | `verbs` | `[{verb: V \| [V, W], meaning}]` | the schema's `intent` enum (in order) and the prompt's category table (one row may name two) |
-| `slots` | `{name: number \| string \| {enum: [...]} \| {object: [types]} \| {relations: [...], reference: [types]}}` | the intent JSON's optional fields after `intent`, in order; an `object` slot is `{type, description, attributes?}` |
+| `slots` | `{name: number \| string \| {enum: [...]} \| {object: [types]} \| {relations: [...], reference: [types]} \| {calls: home, many?, verbs?, ask?}}` | the intent JSON's optional fields after `intent`, in order; an `object` slot is `{type, description, attributes?}`; a `calls` slot is a string to the model, words that name things of the world for the host to find (the rules never hold them): `many` several, separated by commas; `verbs` the card's verbs it goes with (all when left out); `ask` the card's question when a part names nothing or several things |
 | `guidance` | text | the paragraph after the table |
 | `examples` | `[[utterance, {intent JSON}] \| {note: text}]` | the mapper's examples (`"utt" → {json}`), notes between them verbatim |
 | `spoken` | `{heading, text, examples: [[utterance, json, said]]}` | the pass-2 examples (the spoken response after the JSON) |
